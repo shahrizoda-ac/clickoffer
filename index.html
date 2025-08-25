@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Хакатон для Click SuperApp - Коммерческое предложение</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8fafe;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #015DE8 0%, #4388E8 100%);
+            border-radius: 20px;
+            color: white;
+            box-shadow: 0 16px 48px rgba(1, 93, 232, 0.2);
+        }
+
+        .header h1 {
+            font-weight: 900;
+            font-size: 64px;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .header .subtitle {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .header .description {
+            font-size: 20px;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .section {
+            margin-bottom: 60px;
+            background: white;
+            border-radius: 20px;
+            padding: 50px 40px;
+            box-shadow: 0 8px 32px rgba(1, 93, 232, 0.08);
+            border: 1px solid rgba(1, 93, 232, 0.06);
+        }
+
+        .section-title {
+            font-weight: 900;
+            font-size: 36px;
+            margin-bottom: 30px;
+            color: #021A3C;
+            border-left: 6px solid #015DE8;
+            padding-left: 20px;
+        }
+
+        .subsection-title {
+            font-weight: 800;
+            font-size: 24px;
+            color: #015DE8;
+            margin-bottom: 20px;
+            margin-top: 40px;
+        }
+
+        .text-content {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #f8fbff 0%, #f2f9fc 100%);
+            border: 2px solid rgba(1, 93, 232, 0.1);
+            border-radius: 16px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin: 30px 0;
+        }
+
+        .benefit-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 6px 24px rgba(1, 93, 232, 0.12);
+            border: 1px solid rgba(1, 93, 232, 0.08);
+            transition: all 0.4s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 36px rgba(1, 93, 232, 0.18);
+        }
+
+        .benefit-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #015DE8 0%, #4388E8 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            color: white;
+            font-size: 24px;
+        }
+
+        .benefit-title {
+            font-weight: 800;
+            font-size: 18px;
+            color: #021A3C;
+            margin-bottom: 12px;
+        }
+
+        .benefit-description {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .priorities-list {
+            display: grid;
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        .priority-category {
+            background: rgba(1, 93, 232, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 4px solid #015DE8;
+        }
+
+        .priority-title {
+            font-weight: 700;
+            font-size: 18px;
+            color: #015DE8;
+            margin-bottom: 12px;
+        }
+
+        .priority-items {
+            display: grid;
+            gap: 8px;
+        }
+
+        .priority-item {
+            font-size: 15px;
+            color: #666;
+            padding-left: 16px;
+            position: relative;
+        }
+
+        .priority-item::before {
+            content: "•";
+            color: #015DE8;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .program-timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin: 30px 0;
+        }
+
+        .day-card {
+            background: linear-gradient(135deg, #015DE8 0%, #4388E8 100%);
+            color: white;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(1, 93, 232, 0.3);
+        }
+
+        .day-number {
+            font-weight: 900;
+            font-size: 24px;
+            margin-bottom: 16px;
+        }
+
+        .day-activities {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .pricing-table {
+            overflow-x: auto;
+            margin: 30px 0;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(1, 93, 232, 0.12);
+        }
+
+        .pricing-table table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .pricing-table th {
+            background: linear-gradient(135deg, #015DE8 0%, #4388E8 100%);
+            color: white;
+            padding: 20px 16px;
+            font-weight: 800;
+            font-size: 18px;
+            text-align: left;
+        }
+
+        .pricing-table td {
+            padding: 16px;
+            border-bottom: 1px solid rgba(1, 93, 232, 0.1);
+            font-size: 15px;
+        }
+
+        .pricing-table tr:hover {
+            background: rgba(1, 93, 232, 0.02);
+        }
+
+        .service-name {
+            font-weight: 700;
+            color: #021A3C;
+        }
+
+        .price-highlight {
+            font-weight: 800;
+            color: #015DE8;
+            font-size: 16px;
+        }
+
+        .recommendation-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 24px;
+            margin: 30px 0;
+        }
+
+        .recommendation-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
+            border: 2px solid rgba(1, 93, 232, 0.1);
+            border-radius: 16px;
+            padding: 24px;
+            position: relative;
+        }
+
+        .package-badge {
+            background: linear-gradient(135deg, #015DE8 0%, #4388E8 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            position: absolute;
+            top: -12px;
+            left: 24px;
+        }
+
+        .package-title {
+            font-weight: 800;
+            font-size: 20px;
+            color: #021A3C;
+            margin: 16px 0 12px 0;
+        }
+
+        .package-description {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .criteria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .criteria-item {
+            text-align: center;
+            padding: 24px;
+            background: rgba(1, 93, 232, 0.05);
+            border-radius: 16px;
+            border: 2px solid rgba(1, 93, 232, 0.1);
+        }
+
+        .criteria-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #015DE8 0%, #4388E8 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px auto;
+            color: white;
+            font-size: 18px;
+        }
+
+        .criteria-name {
+            font-weight: 700;
+            font-size: 16px;
+            color: #021A3C;
+        }
+
+        .next-steps {
+            background: linear-gradient(135deg, #021A3C 0%, #015DE8 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .steps-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .step-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .step-number {
+            background: white;
+            color: #015DE8;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 16px;
+            margin: 0 auto 12px auto;
+        }
+
+        .step-text {
+            font-size: 14px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Заголовок -->
+        <div class="header">
+            <h1>Хакатон</h1>
+            <div class="subtitle">для Click SuperApp</div>
+            <div class="description">Коммерческое предложение для Click</div>
+            
+            <div class="contact-info">
+                <a href="https://t.me/angel_connect" class="contact-item">
+                    <span>📱</span> https://t.me/angel_connect
+                </a>
+                <a href="tel:+998996561343" class="contact-item">
+                    <span>📞</span> +998 99 656 13 43
+                </a>
+                <a href="https://angelconnect.uz" class="contact-item">
+                    <span>🌐</span> https://angelconnect.uz
+                </a>
+            </div>
+        </div>
+
+        <!-- О Angel Connect -->
+        <div class="section">
+            <h2 class="section-title">Angel Connect</h2>
+            <div class="text-content">
+                <strong>Первая частная экосистема для стартапов в Узбекистане и Центральной Азии.</strong>
+            </div>
+            <div class="text-content">
+                Мы объединяем разработчиков, основателей стартапов, корпорации и венчурные фонды в одной точке роста для AI-проектов.
+            </div>
+            <div class="text-content">
+                Наша миссия — помогать стартапам получать инвестиции, менторство и экспертизу для быстрого масштабирования.
+            </div>
+            <div class="highlight-box">
+                <strong>Angel Connect — это больше, чем хакатоны:</strong> это инвестиционная платформа, акселератор и сообщество, которое формирует будущее технологий в регионе.
+            </div>
+        </div>
+
+        <!-- О хакатоне -->
+        <div class="section">
+            <h2 class="section-title">О хакатоне</h2>
+            <div class="text-content">
+                Предлагаем организацию и проведение отраслевого хакатона для Click — мероприятия, которое объединит талантливых разработчиков, дизайнеров и специалистов по продукту для создания инновационных модулей и функций в системе Click SuperApp.
+            </div>
+            
+            <h3 class="subsection-title">Специализация</h3>
+            <div class="text-content">
+                Хакатон будет сфокусирован на разработке решений для Click SuperApp, включая:
+            </div>
+            <div class="priorities-list">
+                <div class="priority-item">новые сервисы внутри экосистемы</div>
+                <div class="priority-item">интеграцию AI-инструментов</div>
+                <div class="priority-item">улучшение UX/UI и клиентского пути</div>
+                <div class="priority-item">модули для автоматизации платежей, подписок и финансового планирования</div>
+            </div>
+        </div>
+
+        <!-- Приоритетные направления -->
+        <div class="section">
+            <h2 class="section-title">Приоритетные направления для хакатона</h2>
+            <div class="text-content">Разработка MiniApps для Click</div>
+            
+            <div class="priorities-list">
+                <div class="priority-category">
+                    <div class="priority-title">A. Вертикали с высоким спросом</div>
+                    <div class="priority-items">
+                        <div class="priority-item">Образование и саморазвитие</div>
+                        <div class="priority-item">Локальные сервисы и объявления</div>
+                        <div class="priority-item">Доставка и e-commerce</div>
+                    </div>
+                </div>
+                
+                <div class="priority-category">
+                    <div class="priority-title">B. Новые неудовлетворённые ниши</div>
+                    <div class="priority-items">
+                        <div class="priority-item">Онлайн-бронирование услуг: салонов, врачей, авто, мастерских — внутри SuperApp</div>
+                        <div class="priority-item">Финансовые/учётные сервисы для малого бизнеса</div>
+                        <div class="priority-item">Телемедицина или консультации</div>
+                    </div>
+                </div>
+                
+                <div class="priority-category">
+                    <div class="priority-title">C. Поддержка разработчиков и интеграция</div>
+                    <div class="priority-items">
+                        <div class="priority-item">Инструменты для разработчиков экосистемы Click</div>
+                        <div class="priority-item">API интеграции с внешними сервисами</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Что получает Click -->
+        <div class="section">
+            <h2 class="section-title">Что получает Click</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">👥</div>
+                    <div class="benefit-title">Привлечение талантов</div>
+                    <div class="benefit-description">Знакомство с перспективными IT-специалистами и командами, способными усилить продуктовую разработку</div>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">⚙️</div>
+                    <div class="benefit-title">Готовые решения</div>
+                    <div class="benefit-description">Получение рабочих прототипов новых модулей и функций для интеграции в Click SuperApp</div>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">📢</div>
+                    <div class="benefit-title">PR и брендинг</div>
+                    <div class="benefit-description">Позиционирование Click как лидера финтех-инноваций в Узбекистане</div>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">💡</div>
+                    <div class="benefit-title">Генерация идей</div>
+                    <div class="benefit-description">Сбор свежих и нестандартных концепций для улучшения пользовательского опыта, расширения функционала и повышения вовлечённости клиентов</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Программа -->
+        <div class="section">
+            <h2 class="section-title">Программа</h2>
+            <div class="text-content">
+                Программа мероприятия формируется индивидуально и может варьироваться в зависимости от количества дней, числа менторских сессий и формата проведения промежуточных питчей.
+            </div>
+            
+            <div class="program-timeline">
+                <div class="day-card">
+                    <div class="day-number">День 1</div>
+                    <div class="day-activities">Открытие, знакомство, старт разработки</div>
+                </div>
+                <div class="day-card">
+                    <div class="day-number">День 2</div>
+                    <div class="day-activities">Менторские сессии, промежуточные презентации</div>
+                </div>
+                <div class="day-card">
+                    <div class="day-number">День 3</div>
+                    <div class="day-activities">Доработка проектов, финальные питчи, награждение</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Критерии оценки -->
+        <div class="section">
+            <h2 class="section-title">Критерии оценки проектов</h2>
+            <div class="criteria-grid">
+                <div class="criteria-item">
+                    <div class="criteria-icon">🚀</div>
+                    <div class="criteria-name">Потенциал проекта</div>
+                </div>
+                <div class="criteria-item">
+                    <div class="criteria-icon">⚡</div>
+                    <div class="criteria-name">Технологическая реализация</div>
+                </div>
+                <div class="criteria-item">
+                    <div class="criteria-icon">🎨</div>
+                    <div class="criteria-name">Креативность</div>
+                </div>
+                <div class="criteria-item">
+                    <div class="criteria-icon">👤</div>
+                    <div class="criteria-name">Польза для клиента/рынка</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Пакеты услуг -->
+        <div class="section">
+            <h2 class="section-title">Пакеты услуг</h2>
+            <div class="pricing-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Услуги</th>
+                            <th>Базовый</th>
+                            <th>Стандарт</th>
+                            <th>Премиум</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="service-name">Стоимость пакета</td>
+                            <td class="price-highlight">150,000,000 UZS</td>
+                            <td class="price-highlight">250,000,000 UZS</td>
+                            <td class="price-highlight">400,000,000 UZS</td>
+                        </tr>
+                        <tr>
+                            <td class="service-name">Продолжительность</td>
+                            <td>2 дня</td>
+                            <td>3 дня</td>
+                            <td>3 дня + менторство</td>
+                        </tr>
+                        <tr>
+                            <td class="service-name">Количество участников</td>
+                            <td>до 100 человек<br>(20-25 команд)</td>
+                            <td>до 120 человек<br>(24-30 команд)</td>
+                            <td>до 150 человек<br>(30-35 команд)</td>
+                        </tr>
+                        <tr>
+                            <td class="service-name">Техническое задание</td>
+                            <td>Базовое ТЗ</td>
+                            <td>Отраслевое ТЗ</td>
+                            <td>Комплексное ТЗ</td>
+                        </tr>
+                        <tr>
+                            <td class="service-name">Технические эксперты</td>
+                            <td>5 экспертов</td>
+                            <td>8-10 экспертов</td>
+                            <td>12+ экспертов</td>
+                        </tr>
+                        <tr>
+                            <td class="service-name">Менторские сессии</td>
+                            <td>Базовые</td>
+                            <td>Расширенные</td>
+                            <td>Персональные + последующее сопровождение</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="text-content" style="font-size: 14px; color: #999; margin-top: 20px;">
+                <strong>Примечание:</strong> Площадка, кейтеринг, призовой фонд и техническое оснащение предоставляются Click отдельно.
+            </div>
+        </div>
+
+        <!-- Рекомендации по выбору пакета -->
+        <div class="section">
+            <h2 class="section-title">Рекомендации по выбору пакета</h2>
+            
+            <div class="recommendation-cards">
+                <div class="recommendation-card">
+                    <div class="package-badge">Базовый пакет</div>
+                    <div class="package-title">Оптимальный старт</div>
+                    <div class="package-description">
+                        • Подходит для первого корпоративного хакатона Click<br>
+                        • Фокус на привлечении молодых талантов и генерации идей<br>
+                        • Эффективное соотношение цены и качества<br>
+                        • Достаточно для получения 3-5 перспективных решений
+                    </div>
+                </div>
+                
+                <div class="recommendation-card">
+                    <div class="package-badge">Стандартный пакет</div>
+                    <div class="package-title">Расширенные возможности</div>
+                    <div class="package-description">
+                        • Дополнительный день для более глубокой проработки решений<br>
+                        • PR-поддержка для усиления медиа эффекта<br>
+                        • Больше экспертов для качественного менторства<br>
+                        • Подходит при планах активного найма специалистов
+                    </div>
+                </div>
+                
+                <div class="recommendation-card">
+                    <div class="package-badge">Премиум пакет</div>
+                    <div class="package-title">Максимальный результат</div>
+                    <div class="package-description">
+                        • Персональное сопровождение лучших проектов после хакатона<br>
+                        • Максимальная экспертная поддержка<br>
+                        • Профессиональная PR-кампания<br>
+                        • Подходит для долгосрочной инновационной стратегии Click
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Следующие шаги -->
+        <div class="next-steps">
+            <h2 style="font-weight: 900; font-size: 28px; margin-bottom: 30px;">Следующие шаги</h2>
+            <div style="font-size: 16px; margin-bottom: 30px;">
+                Для подготовки детального технического задания и финального коммерческого предложения необходимо:
+            </div>
+            
+            <div class="steps-list">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-text">Выбрать предпочтительный пакет услуг</div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-text">Определить предварительные даты проведения</div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-text">Согласовать ключевые направления для разработки MiniApps</div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <div class="step-text">Обсудить возможности привлечения партнеров</div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 40px;">
+                <div style="font-weight: 700; font-size: 18px; margin-bottom: 16px;">Контакты для связи:</div>
+                <div style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;">
+                    <div>📱 https://t.me/angel_connect</div>
+                    <div>📞 +998 99 656 13 43</div>
+                    <div>🌐 https://angelconnect.uz</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
